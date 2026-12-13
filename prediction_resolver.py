@@ -61,15 +61,15 @@ class PredictionResolver(gl.contract.Contract):
             raise Exception("source_url must start with https://")
         market_id = self.count
         self.markets[market_id] = Market(
-            creator=str(gl.message.sender_address),
-            question=question[:300],
-            criteria=criteria[:1000],
-            source_url=source_url,
-            status="OPEN",
-            outcome="",
-            reason="",
-            yes_total=u256(0),
-            no_total=u256(0),
+            str(gl.message.sender_address),
+            question[:300],
+            criteria[:1000],
+            source_url,
+            "OPEN",
+            "",
+            "",
+            u256(0),
+            u256(0),
         )
         self.count = market_id + u256(1)
         return market_id
